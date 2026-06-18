@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*.local
+*.log
+
+# Local file uploads and the JSON "database" hold runtime/user data —
+# keep the seed db.json out of git churn but don't track real uploads.
+/public/uploads/*
+!/public/uploads/.gitkeep

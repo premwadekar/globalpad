@@ -1,0 +1,58 @@
+{
+  "rooms": {
+    "welcome": {
+      "name": "welcome",
+      "content": "# Welcome to GlobalPad\n\nThis is a shared room. Anyone with this link can read and edit it — no account needed.\n\n- Type anywhere in this pane\n- Open this same URL in another tab to watch it sync live\n- Drag a file onto the page to share it with anyone in this room\n\n```js\n// Markdown and fenced code blocks render in the Preview tab\nconsole.log('hello, globalpad');\n```",
+      "isPrivate": false,
+      "createdAt": "2026-06-01T09:00:00.000Z",
+      "updatedAt": "2026-06-17T10:30:00.000Z",
+      "views": 42,
+      "files": []
+    },
+    "dsa-notes": {
+      "name": "dsa-notes",
+      "content": "## Binary Search\n\n- Works on sorted arrays\n- O(log n)\n\n## Topics to revisit\n\n- [ ] Segment trees\n- [ ] Union-Find",
+      "isPrivate": false,
+      "createdAt": "2026-06-10T14:00:00.000Z",
+      "updatedAt": "2026-06-16T18:45:00.000Z",
+      "views": 17,
+      "files": []
+    },
+    "favicon.ico": {
+      "name": "favicon.ico",
+      "content": "",
+      "isPrivate": false,
+      "createdAt": "2026-06-18T05:07:26.674Z",
+      "updatedAt": "2026-06-18T05:07:26.674Z",
+      "views": 12,
+      "files": []
+    },
+    "prem": {
+      "name": "prem",
+      "content": "\n``leo messi \n```\n",
+      "isPrivate": false,
+      "createdAt": "2026-06-18T05:07:45.280Z",
+      "updatedAt": "2026-06-18T05:08:15.633Z",
+      "views": 3,
+      "files": []
+    },
+    "resume": {
+      "name": "resume",
+      "content": "",
+      "isPrivate": false,
+      "createdAt": "2026-06-18T05:09:24.124Z",
+      "updatedAt": "2026-06-18T05:09:24.124Z",
+      "views": 1,
+      "files": []
+    },
+    "disha": {
+      "name": "disha",
+      "content": "disha\n\n",
+      "isPrivate": false,
+      "createdAt": "2026-06-18T05:26:01.338Z",
+      "updatedAt": "2026-06-18T05:26:07.151Z",
+      "views": 1,
+      "files": []
+    }
+  }
+}

@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------- */
+/* Theme tokens. Each theme is a complete, considered palette — not just a */
+/* dark/light inversion of the same two colors.                            */
+/* ---------------------------------------------------------------------- */
+
+:root,
+[data-theme='dark'] {
+  --bg-solid: #0b0f1a;
+  --bg-gradient: radial-gradient(circle at 15% 0%, #2a2470 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, #4c1d95 0%, transparent 50%),
+    linear-gradient(160deg, #0b0f1a 0%, #14112b 45%, #1c1640 100%);
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --text-primary: #f1f5f9;
+  --text-secondary: #97a0c3;
+  --accent: #22d3ee;
+  --accent-2: #fbbf24;
+  --accent-shadow: rgba(34, 211, 238, 0.35);
+  --danger: #fb7185;
+  --radius: 18px;
+  --blur: 20px;
+}
+
+[data-theme='light'] {
+  --bg-solid: #f3f1fb;
+  --bg-gradient: radial-gradient(circle at 10% 0%, #ffffff 0%, transparent 40%),
+    radial-gradient(circle at 100% 0%, #e0e7ff 0%, transparent 55%),
+    linear-gradient(160deg, #f8f7fd 0%, #f0eefb 50%, #e7e3fa 100%);
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --surface-border: rgba(99, 102, 241, 0.14);
+  --text-primary: #1d1b32;
+  --text-secondary: #5d5876;
+  --accent: #6366f1;
+  --accent-2: #c026d3;
+  --accent-shadow: rgba(99, 102, 241, 0.25);
+  --danger: #e11d48;
+  --radius: 18px;
+  --blur: 16px;
+}
+
+[data-theme='cyberpunk'] {
+  --bg-solid: #07020c;
+  --bg-gradient: radial-gradient(circle at 0% 100%, #ff2cdf22 0%, transparent 45%),
+    radial-gradient(circle at 100% 0%, #00fff022 0%, transparent 50%),
+    linear-gradient(160deg, #05010a 0%, #150024 50%, #1a0033 100%);
+  --surface: rgba(255, 0, 200, 0.04);
+  --surface-strong: rgba(0, 255, 240, 0.08);
+  --surface-border: rgba(0, 255, 240, 0.28);
+  --text-primary: #e8fffb;
+  --text-secondary: #8be9ff;
+  --accent: #ff2cdf;
+  --accent-2: #00fff0;
+  --accent-shadow: rgba(255, 44, 223, 0.45);
+  --danger: #ff4d6d;
+  --radius: 10px;
+  --blur: 12px;
+}
+
+[data-theme='minimal'] {
+  --bg-solid: #fafafa;
+  --bg-gradient: #fafafa;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-border: #e4e4e7;
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  --accent: #18181b;
+  --accent-2: #71717a;
+  --accent-shadow: rgba(0, 0, 0, 0.08);
+  --danger: #b91c1c;
+  --radius: 8px;
+  --blur: 0px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* The glass-card system used across the whole app. */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+.glass-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+/* The signature element: a glowing path prompt, used on the dashboard hero
+   and echoed as the room header breadcrumb. */
+.path-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--surface-border), 0 0 40px -10px var(--accent-shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.path-prompt:focus-within {
+  box-shadow: 0 0 0 1.5px var(--accent), 0 0 50px -6px var(--accent-shadow);
+}
+
+.path-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent);
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--bg-solid);
+  border-radius: calc(var(--radius) - 8px);
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-accent:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  border-radius: calc(var(--radius) - 8px);
+  transition: background 0.15s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--surface);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Markdown preview typography */
+.markdown-body h1 { font-size: 1.6rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.markdown-body h2 { font-size: 1.3rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.markdown-body h3 { font-size: 1.1rem; font-weight: 600; margin: 0.5em 0 0.3em; }
+.markdown-body p { margin: 0.5em 0; line-height: 1.65; }
+.markdown-body ul, .markdown-body ol { margin: 0.4em 0 0.4em 1.4em; }
+.markdown-body li { margin: 0.2em 0; }
+.markdown-body code {
+  font-family: var(--font-mono), monospace;
+  background: var(--surface-strong);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+.markdown-body pre {
+  font-family: var(--font-mono), monospace;
+  background: var(--surface-strong);
+  padding: 0.9em 1em;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0.6em 0;
+}
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+}
+.markdown-body a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.markdown-body blockquote {
+  border-left: 3px solid var(--surface-border);
+  padding-left: 0.8em;
+  color: var(--text-secondary);
+  margin: 0.5em 0;
+}
